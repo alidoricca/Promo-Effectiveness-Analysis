@@ -3,6 +3,10 @@ Canned_Tuna/
 Laundry_Detergents/
 Soft_Drinks/
 
+# Report tables and the Power BI file, which hold figures made from that data
+data/
+*.pbix
+
 # Local leftovers
 desktop.ini
 **/.pbi/localSettings.json

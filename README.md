@@ -198,4 +198,4 @@ Decisions involving promotional investment, pricing adjustments, and product ass
 
 ## Data source and attribution
 
-Dominick's Finer Foods data, James M. Kilts Center for Marketing, University of Chicago Booth School of Business. The Kilts Center provides it for academic research purposes only. The raw files are not included here and can be downloaded from the [Kilts Center](https://www.chicagobooth.edu/research/kilts/research-data/dominicks).
+Dominick's Finer Foods data, James M. Kilts Center for Marketing, University of Chicago Booth School of Business. The Kilts Center provides it for academic research purposes only. For that reason, the raw files, the summary tables and the Power BI file are not included here. The pictures and video show the full report. The raw data can be downloaded from the [Kilts Center](https://www.chicagobooth.edu/research/kilts/research-data/dominicks).
