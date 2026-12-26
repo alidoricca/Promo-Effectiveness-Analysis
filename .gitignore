@@ -1,0 +1,9 @@
+# Raw Dominick's files, for academic research only: download them from the Kilts Center
+Canned_Tuna/
+Laundry_Detergents/
+Soft_Drinks/
+
+# Local leftovers
+desktop.ini
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
