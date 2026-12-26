@@ -14,7 +14,8 @@
 
 | Folder | What is inside |
 |---|---|
-| [`sql/`](sql) | SQL that investigates the repeated weeks. More scripts will be added |
+| [`sql/analysis/`](sql/analysis) | Raw tables, the eight reporting views, and data checks |
+| [`sql/normal-week-comparison/`](sql/normal-week-comparison) | Compares each promotion with a normal week, and builds the report tables |
 | [`images/`](images) | Pictures of the report pages |
 | [`video/`](video) | The video and its captions |
 
@@ -112,7 +113,7 @@ The first four pages can be filtered by category and period. Stores & Trends can
 
 ### Filters
 
-A record is kept when `ok` is 1 and price, quantity and units sold are all above zero. UPC `179` in the soft drinks file is a blood glucose screening, not a drink, so it is left out.
+A record is kept when `ok` is 1, price and quantity are above zero, and units sold are not negative. In this data, no record that passes has zero units sold. UPC `179` in the soft drinks file is a blood glucose screening, not a drink, so it is left out.
 
 ### Calculations
 
@@ -135,11 +136,36 @@ In the half-year charts, the first two weeks of July 1992 count with the first h
 
 `B`, `S` and `C` are documented. `G`, `L` and `M` are not explained in the data manual, so they are reported separately and given no assumed meaning. A blank code is kept as uncoded, because it does not prove there was no promotion.
 
+### SQL scripts
+
+**`sql/analysis/`** builds the reporting views and checks them.
+
+| Script | What it does |
+|---|---|
+| `01_raw_tables.sql` | Creates the six raw tables, with every column as text |
+| `02_category_financials.sql` | Applies the filters and calculates revenue and gross profit: `v_tuna_financials`, `v_sdr_financials`, `v_lnd_financials` |
+| `03_sales_reporting.sql` | Combines the categories and adds product names: `v_all_financials`, `v_sales_reporting` |
+| `04_product_profitability.sql` | Summarises each product by promotion type: `v_product_profitability`, `v_product_profitability_pbi` |
+| `05_store_weekly.sql` | Summarises each store and week: `v_store_weekly_pbi` |
+| `06_validation.sql` | Checks that every view agrees with the one before it |
+| `07_repeated_weeks_soft_drinks.sql` | Investigates the repeated weeks in soft drinks |
+| `08_repeated_weeks_seafood_laundry.sql` | Runs the same checks on canned seafood and laundry detergents |
+
+**`sql/normal-week-comparison/`** uses the same raw tables to compare promotions with normal weeks.
+
+| Script | What it does |
+|---|---|
+| `01_clean_sales.sql` | Builds one clean sales table with the same filters |
+| `02_promotion_lift.sql` | Finds the normal week for every record with window functions |
+| `03_report_tables.sql` | Builds the star schema for Power BI |
+| `04_checks.sql` | Checks totals, repeated weeks, cost changes and stocking up |
+| `05_export.sql` | Exports the report tables |
+
 ## Data quality checks
 
 | Check | Result |
 |---|---|
-| Records, revenue and gross profit | 16,401,530 records, $682,802,370.93 and $79,872,371.53. The clean and report tables agree to within a cent |
+| Records, revenue and gross profit | 16,401,530 records, $682,802,370.93 and $79,872,371.53. The reporting views, clean table and report tables agree to within a cent |
 | Products | 278 canned seafood, 581 laundry detergents and 1,607 soft drinks, 2,466 in total |
 | Weeks | 398 weeks with data, numbered 1 to 399. Week 219 has none |
 | Calendar | The Dominick's data manual gives the dates. Week 1 starts on 14 September 1989 |
